@@ -62,7 +62,17 @@ TouchEvent Touch_Poll(uint8_t key, uint32_t now_ms)
         st->debounce += TOUCH_SCAN_MS;
         return TOUCH_EV_NONE;
     }
-    if (raw == st->stable) return TOUCH_EV_NONE;
+    if (raw == st->stable)
+    {
+        /* 按住超过 TOUCH_LONG_MS 时产生一次长按事件，松手时再产生 LONG_RELEASE */
+        if (st->stable && !st->long_fired &&
+            (now_ms - st->press_ms) >= TOUCH_LONG_MS)
+        {
+            st->long_fired = 1U;
+            return TOUCH_EV_LONG;
+        }
+        return TOUCH_EV_NONE;
+    }
 
     uint8_t was = st->stable;
     st->stable = raw;
