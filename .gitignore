@@ -1,0 +1,7 @@
+build/*.o
+build/*.elf
+build/*.map
+build/*.hex
+build/*.bin
+*.bak
+*.tmp
