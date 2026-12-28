@@ -62,6 +62,7 @@ make all          # 或 Windows CMD: build.bat
 ```
 
 生成 `build/firmware.hex`、`build/firmware.bin`，并自动复制到 `firmware/`。
+仓库还内置 GitHub Actions（`.github/workflows/build-firmware.yml`）：每次修改源码推送后会自动编译并把最新 `firmware/firmware.hex` 与 `firmware/firmware.bin` 提交回 `main` 分支，也可在 Actions 页面手动触发 `Build Firmware`。
 Keil MDK 用户请参考 [MDK-ARM/KEIL_SETUP.md](MDK-ARM/KEIL_SETUP.md)。
 
 ## 显示异常排查
