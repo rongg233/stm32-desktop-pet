@@ -34,10 +34,12 @@ $(BUILD)/$(TARGET).elf: $(OBJS) $(BUILD)/startup.o
 
 $(BUILD)/$(TARGET).hex: $(BUILD)/$(TARGET).elf
 	$(OBJCOPY) -O ihex $< $@
+	mkdir -p firmware
 	cp $@ firmware/$(TARGET).hex
 
 $(BUILD)/$(TARGET).bin: $(BUILD)/$(TARGET).elf
 	$(OBJCOPY) -O binary $< $@
+	mkdir -p firmware
 	cp $@ firmware/$(TARGET).bin
 
 $(BUILD):
